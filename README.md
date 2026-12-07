@@ -71,9 +71,9 @@ The application is built around a fictional digital agency, Northline Digital, a
 
 ![Support ticket management](docs/screenshots/06-support-tickets.jpeg)
 
-### Live technical support
+### Ticket conversation, SLA and activity history
 
-![WebRTC live support and screen sharing](docs/screenshots/08-live-support.jpeg)
+![Ticket conversation and SLA tracking](docs/screenshots/07-ticket-conversation.jpeg)
 
 ## Technology stack
 
