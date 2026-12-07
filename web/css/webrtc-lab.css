@@ -1,0 +1,209 @@
+/* SiteDesk - WebRTC Laboratory */
+
+.rtc-lab {
+    padding-bottom: 30px;
+}
+
+.rtc-stage {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #14243a;
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.rtc-stage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.rtc-stage-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+#rtc-status {
+    padding: 6px 12px;
+    background: #334155;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font-size: 11px;
+}
+
+#rtc-status[data-state="connected"] {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+#rtc-status[data-state="failed"] {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.rtc-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rtc-video-panel {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #26374d;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.rtc-video-panel video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #0f172a;
+}
+
+#localVideo {
+    transform: scaleX(-1);
+}
+
+.rtc-video-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-size: 11px;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.rtc-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.rtc-controls button {
+    font-size: 12px;
+}
+
+.rtc-audio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: #e2e8f0;
+    font-size: 12px;
+}
+
+.rtc-stage-hint {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.rtc-state-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.rtc-state-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--sd-border, #e2e8f0);
+    border-radius: 10px;
+}
+
+.rtc-state-card span {
+    display: block;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.rtc-state-card strong {
+    font-size: 15px;
+    color: #2563eb;
+    overflow-wrap: anywhere;
+}
+
+.rtc-signaling-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.rtc-signaling-grid p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.rtc-sdp {
+    width: 100%;
+    height: 220px;
+    min-height: 150px;
+    padding: 14px;
+    resize: vertical;
+    background: #f8fafc;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.rtc-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.rtc-log {
+    height: 240px;
+    padding: 20px;
+    margin: 0;
+    overflow: auto;
+    background: #0f172a;
+    color: #a7f3d0;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .rtc-state-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rtc-signaling-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .rtc-stage {
+        padding: 15px;
+    }
+
+    .rtc-video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rtc-controls button {
+        flex-grow: 1;
+    }
+}

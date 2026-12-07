@@ -1,0 +1,82 @@
+# phpstorm project files
+.idea
+
+# visual studio code project files
+.vscode
+
+# netbeans project files
+nbproject
+
+# zend studio for eclipse project files
+.buildpath
+.project
+.settings
+
+# windows thumbnail cache
+Thumbs.db
+
+# composer vendor dir
+/vendor
+
+# composer itself is not needed
+composer.phar
+
+# Mac DS_Store Files
+.DS_Store
+
+# phpunit itself is not needed
+phpunit.phar
+# local phpunit config
+/phpunit.xml
+
+tests/_output/*
+tests/_support/_generated
+
+#vagrant folder
+/.vagrant
+
+# Local application configuration
+/config/db-local.php
+
+# Environment variables
+.env
+.env.local
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Runtime and generated assets
+/runtime/
+/web/assets/
+
+# Local configuration and credentials
+/config/db.php
+/config/db-local.php
+/config/cookie-key.php
+/config/saml-idp.pem
+/.env
+/.env.*
+!/.env.example
+
+# Private application storage
+/storage/private/
+/storage/saml/
+
+# Database exports and archives
+*.sql
+*.sql.gz
+*.zip
+
+# Private keys
+*.key
+*.p12
+*.pfx
+
+# macOS and IDE files
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
