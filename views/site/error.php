@@ -1,33 +1,105 @@
 <?php
 
-declare(strict_types=1);
+use yii\helpers\Html;
+use yii\web\View;
 
-/** @var yii\web\View $this */
+/** @var View $this */
 /** @var string $name */
 /** @var string $message */
-/** @var Exception $exception */
+/** @var Throwable $exception */
 
-use yii\helpers\Html;
-use yii\web\HttpException;
+$status = Yii::$app->response->statusCode;
 
-$this->title = $name;
-$statusCode = $exception instanceof HttpException ? $exception->statusCode : 500;
+$guest = Yii::$app->user->isGuest;
+
+if ($guest) {
+    $this->context->layout = 'auth';
+} elseif (Yii::$app->user->can('accessPortal')) {
+    $this->context->layout = 'portal';
+} else {
+    $this->context->layout = 'main';
+}
+
+$errors = [
+    400 => [
+        'Invalid request',
+        'The request could not be processed. '
+            . 'Please return and try again.',
+    ],
+
+    403 => [
+        'Access restricted',
+        'You do not have permission to access '
+            . 'this resource.',
+    ],
+
+    404 => [
+        'Page not found',
+        'The requested page is unavailable '
+            . 'or no longer exists.',
+    ],
+
+    405 => [
+        'Request not allowed',
+        'This operation is not supported.',
+    ],
+
+    409 => [
+        'Request conflict',
+        'The information may have changed. '
+            . 'Please return and try again.',
+    ],
+
+    429 => [
+        'Too many requests',
+        'Please try again shortly.',
+    ],
+];
+
+[$heading, $description] = $errors[$status] ?? [
+    'Something went wrong',
+    'We could not complete your request. '
+        . 'Please try again later.',
+];
+
+$this->title = $heading;
+
+$route = $guest
+    ? ['/site/login']
+    : ['/site/index'];
+
+$buttonLabel = $guest
+    ? 'Return to Sign In'
+    : 'Return to Workspace';
+
 ?>
-<div class="site-error d-flex align-items-center justify-content-center text-center">
-    <div class="site-error-content mx-auto">
-        <h1 class="display-1 fw-bold text-body-secondary mb-0"><?= Html::encode($statusCode) ?></h1>
 
-        <h2 class="display-6 fw-semibold mb-3"><?= Html::encode($message) ?></h2>
+<div class="sd-error-page">
 
-        <p class="text-body-secondary mb-4">
-            The above error occurred while the Web server was processing your request.
-            Please contact us if you think this is a server error. Thank you.
+    <div class="sd-error-card">
+
+        <div class="sd-error-code">
+            <?= Html::encode((string) $status) ?>
+        </div>
+
+        <span class="sd-error-eyebrow">
+            SITEDESK
+        </span>
+
+        <h1>
+            <?= Html::encode($heading) ?>
+        </h1>
+
+        <p>
+            <?= Html::encode($description) ?>
         </p>
 
         <?= Html::a(
-            'Go to Homepage',
-            Yii::$app->homeUrl,
-            ['class' => 'btn btn-outline-primary btn-lg'],
+            $buttonLabel,
+            $route,
+            ['class' => 'btn sd-primary-button']
         ) ?>
+
     </div>
+
 </div>

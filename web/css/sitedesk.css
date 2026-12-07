@@ -2062,3 +2062,56 @@ textarea {
         padding: 18px;
     }
 }
+
+/* SiteDesk error pages */
+
+.sd-error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 30px 20px;
+}
+
+.sd-error-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 48px 32px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.sd-error-code {
+    margin-bottom: 12px;
+    color: #2563eb;
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -4px;
+}
+
+.sd-error-eyebrow {
+    display: block;
+    margin-bottom: 16px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.sd-error-card h1 {
+    margin-bottom: 16px;
+    color: #182230;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.sd-error-card p {
+    max-width: 340px;
+    margin: 0 auto 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}

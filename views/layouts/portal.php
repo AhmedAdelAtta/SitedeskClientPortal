@@ -16,6 +16,14 @@ $user = Yii::$app->user->identity;
 
 <?php $this->beginPage() ?>
 
+<?php
+$this->registerLinkTag([
+    'rel' => 'icon',
+    'type' => 'image/svg+xml',
+    'href' => Yii::getAlias('@web/favicon.svg'),
+]);
+?>
+
 <!DOCTYPE html>
 
 <html lang="<?= Html::encode(Yii::$app->language) ?>">
@@ -29,9 +37,11 @@ $user = Yii::$app->user->identity;
 
     <?= Html::csrfMetaTags() ?>
 
-    <title>
-        <?= Html::encode($this->title . ' | SiteDesk') ?>
-    </title>
+    <title><?= \yii\helpers\Html::encode(
+                $this->title
+                    ? $this->title . ' | SiteDesk'
+                    : 'SiteDesk'
+            ) ?></title>
 
     <?php $this->head() ?>
 
