@@ -36,34 +36,10 @@ $navigation = [
             'permission' => 'manageWebsites',
         ],
         [
-            'label' => 'Projects',
-            'icon' => 'PR',
-            'route' => null,
-            'permission' => 'manageClients',
-        ],
-        [
             'label' => 'Support tickets',
             'icon' => 'ST',
             'controller' => 'ticket',
             'route' => ['/ticket/index'],
-            'permission' => 'accessAgency',
-        ],
-        [
-            'label' => 'Maintenance',
-            'icon' => 'MT',
-            'route' => null,
-            'permission' => 'manageClients',
-        ],
-        [
-            'label' => 'Documents',
-            'icon' => 'DC',
-            'route' => null,
-            'permission' => 'manageClients',
-        ],
-        [
-            'label' => 'Support sessions',
-            'icon' => 'VC',
-            'route' => null,
             'permission' => 'accessAgency',
         ],
     ],
@@ -104,6 +80,14 @@ foreach ($navigation as $group => $items) {
 
 <?php $this->beginPage() ?>
 
+<?php
+$this->registerLinkTag([
+    'rel' => 'icon',
+    'type' => 'image/svg+xml',
+    'href' => Yii::getAlias('@web/favicon.svg'),
+]);
+?>
+
 <!DOCTYPE html>
 
 <html lang="<?= Html::encode(Yii::$app->language) ?>">
@@ -117,9 +101,11 @@ foreach ($navigation as $group => $items) {
 
     <?= Html::csrfMetaTags() ?>
 
-    <title>
-        <?= Html::encode($this->title . ' | SiteDesk') ?>
-    </title>
+    <title><?= \yii\helpers\Html::encode(
+                $this->title
+                    ? $this->title . ' | SiteDesk'
+                    : 'SiteDesk'
+            ) ?></title>
 
     <?php $this->head() ?>
 
